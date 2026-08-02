@@ -1,0 +1,58 @@
+---
+title: Slack Conversation Bridge
+description: 把 Cradle 会话桥接到 Slack 频道，团队可在 Slack 跟进与回复。Bridge Cradle conversations to Slack channels.
+tags:
+  - slack
+  - bridge
+  - integration
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/wibus-wee/cradle-app"
+featured: false
+draft: false
+createdAt: "2026-07-06T12:00:00Z"
+updatedAt: "2026-07-22T16:00:00Z"
+id: slack-conversation-bridge
+category: integration
+bundled: true
+version: "0.0.1"
+packageName: "@cradle/slack-conversation-bridge"
+permissions:
+  - slack.socket-mode
+capabilities:
+  - conversation-adapter.slack
+---
+
+## Overview
+
+**Slack Conversation Bridge** 让 Cradle 会话与 Slack 频道双向同步：进度可推到 Slack，队友也能从 Slack 回复并回到 Cradle 会话流。
+
+Connects Slack Socket Mode messages and `/cradle` controls to Cradle conversation bridge sessions so teams can follow agent work and reply without living inside the desktop app.
+
+## Features
+
+- Slack Socket Mode conversation adapter
+- Format Cradle messages for Slack-friendly display
+- Team visibility for long-running agent tasks
+- Bundled first-party integration
+
+## When to use
+
+- Ops or eng teams want Slack visibility into Cradle runs
+- You need humans-in-the-loop approvals from Slack
+- Multiple people should follow one agent conversation
+
+## Install notes
+
+Bundled with Cradle. Enable the plugin, connect a Slack app with Socket Mode, then map a Cradle conversation to a channel.
+
+1. Enable **Slack Conversation Bridge** in Plugin Marketplace
+2. Configure Slack bot / app credentials in plugin settings
+3. Grant `slack.socket-mode`
+4. Bind a conversation to a channel and send a test message
+
+## Notes
+
+- Keep tokens in Cradle's credential store; rotate them in Slack when compromised
+- Thread mapping behavior depends on your Slack app event subscriptions

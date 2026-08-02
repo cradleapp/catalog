@@ -1,0 +1,80 @@
+---
+title: 消费 Catalog JSON API
+description: 使用 /api/catalog/* 与 CRADLE_PLUGIN_MARKETPLACE_URL 对接 Cradle Desktop 兼容的 marketplace.json。
+icon: Code
+tags:
+  - api
+  - marketplace
+  - integrations
+  - advanced
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/wibus-wee"
+featured: false
+draft: false
+createdAt: "2026-07-22"
+updatedAt: "2026-08-02"
+id: marketplace-api
+level: advanced
+duration: 25m
+series: Cradle Essentials
+seriesPart: 4
+audience: 集成自建目录或 CI 同步的工程团队
+---
+
+Cradle Catalog 暴露 JSON API，便于 Desktop、CI 或自建门户消费目录数据。
+
+## 端点一览
+
+| 路径 | 用途 |
+| --- | --- |
+| `GET /api/catalog/plugins` | Cradle Desktop 兼容的 `marketplace.json` |
+| `GET /api/catalog/{kind}` | 通用列表（skills、mcp、templates…） |
+
+`plugins` 响应形状大致为：
+
+```json
+{
+  "version": 1,
+  "updatedAt": "2026-08-02T00:00:00.000Z",
+  "plugins": [
+    {
+      "id": "example-plugin",
+      "displayName": "Example",
+      "description": "...",
+      "category": "dev",
+      "tags": [],
+      "author": { "name": "Cradle", "url": null },
+      "bundled": false,
+      "source": { "kind": "git", "location": "...", "ref": null, "subPath": null },
+      "featured": true,
+      "version": "0.1.0"
+    }
+  ]
+}
+```
+
+其他 `kind` 返回 `{ version, kind, updatedAt, items[] }`。
+
+## 配置 Desktop
+
+把 Catalog 插件接口设为 marketplace 源：
+
+```bash
+export CRADLE_PLUGIN_MARKETPLACE_URL=https://catalog.example.com/api/catalog/plugins
+```
+
+Cradle Desktop 会拉取该 URL 并渲染市场列表；安装仍走每条插件的 `source`。
+
+## 集成提示
+
+- **缓存**：接口带 `s-maxage=3600`；CI 若需最新数据可加 cache-buster 或自建镜像
+- **兼容字段**：写入插件 MDX 时请填齐 `category`、`source`、`author`，否则 Desktop 侧可能显示不完整
+- **多环境**：预发 / 生产可用不同 `CRADLE_PLUGIN_MARKETPLACE_URL`，无需改客户端代码
+
+用 curl 快速探活：
+
+```bash
+curl -sS "$CRADLE_PLUGIN_MARKETPLACE_URL" | jq '.plugins | length'
+```

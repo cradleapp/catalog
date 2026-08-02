@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 贡献指南
+    url: https://github.com/cradleapp/catalog/blob/main/CONTRIBUTING.md
+    about: 了解如何用 PR 添加 Catalog MDX 条目
+  - name: Cradle 主项目
+    url: https://github.com/wibus-wee/cradle-app
+    about: Desktop / Server / Plugin SDK 相关问题请到主仓库

@@ -1,0 +1,59 @@
+---
+title: 编写 Skill
+description: 从目录结构、触发词到 runtime 声明，手把手写一个可发布到 Catalog 的 Cradle Skill。
+icon: Sparkles
+tags:
+  - skills
+  - authoring
+  - agents
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+featured: true
+draft: false
+createdAt: "2026-07-18"
+updatedAt: "2026-08-02"
+id: write-skill
+level: intermediate
+duration: 20m
+series: Cradle Essentials
+seriesPart: 3
+audience: 想交付可复用 Agent 能力的作者
+---
+
+Skill 是面向任务的「说明书 + 触发器」：告诉 Agent *何时* 启用、*如何* 调用工具、*产出什么*。
+
+## 最小结构
+
+推荐从 [Skill Pack Starter](/market/templates/skill-pack-starter) 起步，常见布局：
+
+```text
+my-skill/
+  SKILL.md          # 指令、约束、输出格式
+  examples/         # 可选示例对话
+  related-plugins   # 在 frontmatter / meta 里声明依赖
+```
+
+## Frontmatter 要点
+
+发布到 Catalog 时至少准备：
+
+| 字段 | 说明 |
+| --- | --- |
+| `id` | 稳定唯一 ID |
+| `triggers` | 自然语言触发短语 |
+| `relatedPlugins` | 依赖的插件 ID |
+| `runtime` | `claude` / `codex` / `any` |
+
+## 编写建议
+
+1. **单一职责** — 一个 Skill 做好一件事（例如 PR 审查，而不是「全能助手」）
+2. **显式失败路径** — 缺权限或工具不可用时告诉用户如何补齐
+3. **可验证输出** — 约定 checklist、diff 摘要或结构化 JSON
+4. **少而准的 triggers** — 避免过于宽泛导致误触发
+
+## 本地验证
+
+在 Cradle 中加载本地 Skill 路径，用 2–3 条真实对话冒烟测试，再提交 Catalog MDX 条目。
+
+完成后可参考 [PR Review Loop](/market/workflows/pr-review-loop) 把 Skill 接到完整工作流。

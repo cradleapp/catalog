@@ -1,0 +1,34 @@
+---
+title: 团队 PR Bot：从 Catalog 拼出审查闭环
+description: A small product team wired GitHub MCP + Careful Reviewer + PR Review Loop to cut first-response time on pull requests.
+tags:
+  - showcase
+  - pr-review
+  - github
+  - community
+outcome: First human-visible review comments in under 8 minutes on weekday PRs; reviewers focus on architecture instead of nits.
+relatedKinds:
+  - mcp
+  - profiles
+  - workflows
+featured: true
+draft: false
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+createdAt: "2026-07-26"
+updatedAt: "2026-08-01"
+id: team-pr-bot
+---
+
+**背景 / Context** — 三人前端组每天开 5–10 个 PR，首条人工评论经常要等半天。
+
+They pointed Cradle Desktop at Catalog (`CRADLE_PLUGIN_MARKETPLACE_URL`), installed [GitHub MCP](/market/mcp/github-mcp), and enabled [PR Review Loop](/market/workflows/pr-review-loop) with the [Careful Reviewer](/market/profiles/careful-reviewer) profile.
+
+## 结果
+
+- Bot 先贴 diff 摘要 + checklist
+- Humans 只处理 `blocker` 标记
+- 平均首响从 ~4h 降到分钟级
+
+可复用的不是「又一个 bot」，而是 Catalog 里可组合的 MCP + profile + workflow。

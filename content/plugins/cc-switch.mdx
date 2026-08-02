@@ -1,0 +1,59 @@
+---
+title: CC Switch
+description: 将 CC Switch 中管理的 provider/凭证镜像到 Cradle，便于在会话中切换账号与模型。Mirror CC Switch providers into Cradle external provider sources.
+icon: "https://raw.githubusercontent.com/wibus-wee/cradle-app/main/plugins/cc-switch/assets/icon.png"
+tags:
+  - provider
+  - switcher
+  - integration
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/wibus-wee/cradle-app"
+featured: true
+draft: false
+createdAt: "2026-07-06T12:00:00Z"
+updatedAt: "2026-07-28T09:30:00Z"
+id: cc-switch
+category: dev
+bundled: true
+version: "0.0.1"
+packageName: "@cradle/cc-switch"
+permissions:
+  - filesystem.cc-switch.read
+capabilities:
+  - external-provider-source.cc-switch
+---
+
+## Overview
+
+**CC Switch** 把你在 [CC Switch](https://github.com) 本地已配置的 providers 以只读方式投影到 Cradle 的 external provider source。适合需要在多个账号、模型或凭证上下文之间快速切换，又想统一在 Cradle 里选用的场景。
+
+Mirrors local CC Switch provider metadata into Cradle so you can pick those providers like any other Cradle model target—without re-entering endpoints and keys by hand.
+
+## Features
+
+- Read-only import of CC Switch local configuration
+- Projects providers as Cradle external provider sources
+- Keeps switching workflows close to the conversation / provider picker
+- Desktop-focused integration with filesystem permission scoping
+
+## When to use
+
+- You already manage providers in CC Switch and want them available in Cradle
+- You rotate between multiple accounts or model endpoints frequently
+- You want a single picker surface instead of duplicating provider configs
+
+## Install notes
+
+Bundled with Cradle. Enable from the marketplace and grant `filesystem.cc-switch.read` so the plugin can read CC Switch's local config store.
+
+1. Ensure CC Switch is installed and has at least one provider configured
+2. Enable **CC Switch** in Cradle Plugin Marketplace
+3. Refresh external provider sources in Provider settings
+4. Select an imported provider for your session
+
+## Notes
+
+- The plugin does not modify CC Switch settings or credentials stores
+- If local config cannot be read, the source will report an empty or unavailable snapshot until permissions/path are fixed

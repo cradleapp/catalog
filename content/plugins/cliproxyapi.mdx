@@ -1,0 +1,90 @@
+---
+title: CLIProxyAPI
+description: 以 Cradle 管理的 sidecar 运行 CLIProxyAPI，并将其模型投影为 provider target。Runs CLIProxyAPI as a managed sidecar provider.
+tags:
+  - provider
+  - sidecar
+  - proxy
+  - integration
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/cradleapp/plugins"
+featured: false
+draft: false
+createdAt: "2026-07-24T09:00:00Z"
+updatedAt: "2026-08-01T18:00:00Z"
+id: cliproxyapi
+category: integration
+bundled: false
+source:
+  kind: git
+  location: cradleapp/plugins
+  ref: main
+  subPath: plugins/cli-proxy-api
+version: "0.1.0"
+packageName: "@cradleapp/cliproxyapi"
+permissions:
+  - filesystem.plugin-data
+  - network.github
+  - process.sidecar
+  - network.loopback
+capabilities:
+  - resources
+  - process.sidecar
+  - lifecycle.uninstall
+  - external-provider-source.cli-proxy-api
+  - route.status
+  - route.start
+  - route.stop
+---
+
+## Overview
+
+**CLIProxyAPI**（catalog id: `cliproxyapi`）在 Cradle Desktop 中安装 CLIProxyAPI 为可选 Managed Resource，以 loopback-only sidecar 运行，并把 `/v1/models` 投影成 OpenAI-compatible external provider。
+
+The plugin package and the CLIProxyAPI executable have separate lifecycles: installing the plugin adds the integration only; installing **CLIProxyAPI runtime** from Resources downloads the upstream release.
+
+## Features
+
+- Managed resource download with checksum verification
+- Loopback-only sidecar process lifecycle (start / stop / uninstall cleanup)
+- External provider source backed by local `/v1/models`
+- Preserves OAuth account files across runtime updates
+- Desktop deployment focused
+
+## When to use
+
+- You want CLIProxyAPI accounts/models available inside Cradle
+- You prefer Cradle to own download, verify, and sidecar lifecycle
+- You need an OpenAI-compatible local proxy target for agents
+
+## Install notes
+
+Not bundled—install from git:
+
+```
+source:
+  kind: git
+  location: cradleapp/plugins
+  ref: main
+  subPath: plugins/cli-proxy-api
+```
+
+Package name in catalog: `@cradleapp/cliproxyapi`.
+
+1. Install the plugin from `cradleapp/plugins`
+2. Open **Resources** and install `CLIProxyAPI runtime`
+3. Open the CLIProxyAPI panel, choose a loopback port, start the sidecar
+4. Complete OAuth / account login with CLIProxyAPI's own workflow
+5. Refresh Providers — Cradle projects one OpenAI-compatible target
+
+## Uninstall
+
+Use Uninstall in Plugin Center. Confirmation lists processes, managed runtime data, removed secrets, and preserved account files. If cleanup fails mid-way, the source stays installed so you can retry safely.
+
+## Notes
+
+- Sidecar config and OAuth accounts live under Cradle-owned plugin data
+- Updating the executable does not wipe account files
+- Keep the sidecar on loopback; do not expose it beyond the host

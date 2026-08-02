@@ -1,0 +1,39 @@
+---
+title: 贡献指南
+description: 如何通过 PR 向 Cradle Catalog 提交插件、Skill 与其它条目
+---
+Catalog 采用 **PR 策展** 模式：内容以 MDX 为源真，合并后自动进入站内市场与 JSON API。
+
+## 提交流程
+
+1. Fork `cradleapp/catalog`
+2. 在对应 `content/<kind>/` 下新增 `.mdx`
+3. 按 frontmatter schema 填写元数据（见各品类说明）
+4. 本地 `pnpm build` 确保通过
+5. 打开 PR，描述用途、来源与截图（如有）
+
+## 目录对应
+
+| 品类 | 目录 |
+|------|------|
+| 插件 | `content/plugins` |
+| Skills | `content/skills` |
+| 教程 | `content/tutorials` |
+| MCP | `content/mcp` |
+| 模板 | `content/templates` |
+| Profiles | `content/profiles` |
+| 工作流 | `content/workflows` |
+| Showcase | `content/showcase` |
+| 文档 | `content/docs` |
+
+## 最低要求
+
+- `id` 稳定且全局唯一（同品类内）
+- `title` / `description` 清晰可读
+- 第三方插件必须提供可验证的 `source`（git/npm）
+- 不要在 frontmatter 里放密钥或私有 token
+- `draft: true` 的条目不会出现在公开列表（可用于 WIP）
+
+## 插件特别注意
+
+插件 JSON API 必须保持 Cradle Desktop 兼容。请勿随意改名已有 `id`，也勿把仅站内使用的字段写进会破坏解析的必填契约。详见 [Marketplace API](/docs/marketplace-api) 与 [条目 Schema](/docs/schemas)。

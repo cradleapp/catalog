@@ -1,0 +1,81 @@
+---
+title: AGHub
+description: 把 AGHub 管理的模型 providers 镜像进 Cradle。Mirror AGHub inference providers into Cradle.
+icon: "https://raw.githubusercontent.com/cradleapp/plugins/main/plugins/aghub/assets/icon.png"
+tags:
+  - provider
+  - aghub
+  - integration
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/cradleapp/plugins"
+featured: true
+draft: false
+createdAt: "2026-07-20T12:00:00Z"
+updatedAt: "2026-08-01T12:00:00Z"
+id: aghub
+category: integration
+bundled: false
+source:
+  kind: git
+  location: cradleapp/plugins
+  ref: main
+  subPath: plugins/aghub
+version: "0.1.0"
+packageName: "@cradleapp/aghub"
+permissions:
+  - filesystem.aghub.read
+  - network.aghub-api
+capabilities:
+  - external-provider-source.aghub
+---
+
+## Overview
+
+**AGHub** 将你在 [AGHub](https://github.com/akarachen/aghub) 中已管理的 inference providers 以只读方式导入 Cradle。安装后刷新 Providers 中的 **AGHub** source，即可像使用其他 Cradle provider 一样选用。
+
+The plugin never changes AGHub settings, its database, or your OS keychain.
+
+## Features
+
+- Imports display name, endpoint, API format, and default model
+- Maps Anthropic Messages / OpenAI Chat Completions / Responses formats correctly
+- Optional API-backed credential import (`AGHUB_API_URL` + `AGHUB_API_TOKEN`)
+- Bundled AGHub icon for Cradle plugin surfaces
+
+## When to use
+
+- You already manage providers in AGHub and want them in Cradle
+- You need a read-only bridge without duplicating endpoint configs
+- You run a local AGHub API and want keys imported into Cradle's encrypted store
+
+## Install notes
+
+Not bundled—install from git:
+
+```
+source:
+  kind: git
+  location: cradleapp/plugins
+  ref: main
+  subPath: plugins/aghub
+```
+
+1. Add the Cradle plugins git source (or install `@cradleapp/aghub` via marketplace deep link)
+2. Grant `filesystem.aghub.read` (required) and optionally `network.aghub-api`
+3. Refresh the AGHub provider source
+4. For keys: set `AGHUB_API_URL` and `AGHUB_API_TOKEN` for a local AGHub API you control
+
+### Data path overrides
+
+| Setting | Purpose |
+| --- | --- |
+| `AGHUB_DATA_DIR` | Alternate AGHub data directory |
+| `AGHUB_DATABASE_PATH` | Direct path to `inference_providers.db` |
+
+## Notes
+
+- Default import does **not** pull keys from the OS keychain
+- Without the API token pair, providers stay visible but credentials may be missing
+- Focuses on model providers only—not AGHub MCP/skills/agent config

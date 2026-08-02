@@ -1,0 +1,66 @@
+---
+title: Browser Use
+description: Browser automation MCP server + skill. Lets agents drive Cradle 内嵌浏览器读页面、填表单、完成网页任务。
+icon: "https://raw.githubusercontent.com/wibus-wee/cradle-app/main/plugins/browser-use/assets/icon.svg"
+tags:
+  - browser
+  - mcp
+  - automation
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/wibus-wee/cradle-app"
+featured: true
+draft: false
+createdAt: "2026-07-06T12:00:00Z"
+updatedAt: "2026-08-01T10:00:00Z"
+id: browser-use
+category: automation
+bundled: true
+version: "0.0.1"
+packageName: "@cradle/browser-use"
+permissions:
+  - desktop.browser-webview
+capabilities:
+  - mcp.browser-use
+  - skill.cradle-plugin-browser-use
+  - desktop.webview-listener
+---
+
+## Overview
+
+**Browser Use** 为 Cradle Desktop 提供内嵌浏览器自动化能力。Agents 可通过 MCP tools 导航页面、点击、输入、截图与读取 DOM，完成真实网页任务——无需离开 Cradle。
+
+Browser Use ships a bundled MCP server and the companion skill `cradle-plugin-browser-use` so Claude Agent can drive Cradle's embedded `<webview>` through Chrome DevTools Protocol (CDP).
+
+## Features
+
+- Navigate, screenshot, extract text, and inspect accessibility trees
+- Real CDP input events for click / type / hover / scroll / keyboard
+- Multi-tab management (`tabs_list`, `tabs_new`, `tabs_close`)
+- Wait-for-selector helpers for slow pages
+- Bundled skill with workflow patterns and example sequences
+
+## When to use
+
+Use this plugin when an agent needs to:
+
+- Open a URL in Cradle's in-app browser
+- Fill forms or click through a web UI
+- Capture screenshots or read page content
+- Inspect DOM structure before interacting
+
+## Install notes
+
+This plugin is **bundled** with Cradle Desktop. Enable it from Plugin Marketplace — no git/npm install required.
+
+1. Open Cradle → Plugin Marketplace
+2. Find **Browser Use** under Automation
+3. Enable the plugin and grant `desktop.browser-webview`
+4. Keep the browser panel available while agents run browser tools
+
+## Limitations
+
+- Only controls Cradle's **in-app** browser, not an external Chrome/Safari instance
+- Desktop deployment only
+- No built-in network interception or cookie management UI

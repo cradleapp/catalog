@@ -1,0 +1,62 @@
+---
+title: Cradle Plugin Browser Use
+description: 通过 MCP 控制 Cradle 内嵌浏览器：导航、点击、填表、截图与 DOM 读取。Control Cradle's in-app browser via MCP tools.
+tags:
+  - browser
+  - mcp
+  - automation
+  - skill
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/wibus-wee/cradle-app"
+featured: true
+draft: false
+createdAt: "2026-07-06T12:00:00Z"
+updatedAt: "2026-08-01T10:00:00Z"
+id: cradle-plugin-browser-use
+triggers:
+  - open URL
+  - navigate to
+  - click the button
+  - fill the form
+  - take a screenshot
+  - what's on the page
+  - scroll down
+  - wait for element
+  - press Enter
+  - /cradle-plugin-browser-use
+relatedPlugins:
+  - browser-use
+skillPath: plugins/browser-use/SKILL.md
+runtime: any
+---
+
+## Overview
+
+Companion skill for the bundled **browser-use** plugin. Teaches Claude Agent how to drive Cradle's embedded browser panel with CDP-backed MCP tools—navigation, real click/type events, screenshots, and accessibility snapshots.
+
+This skill is for the **in-app** browser only, not external browser automation.
+
+## When to use
+
+- Agent needs to open or inspect a web page inside Cradle Desktop
+- Filling forms, clicking through UI, or verifying UI state
+- Reading page text / DOM before deciding the next action
+- Capturing screenshots as evidence in a workflow
+
+## Example triggers
+
+- "Open https://example.com and summarize the hero section"
+- "Fill the login form and submit"
+- "Take a screenshot of the dashboard"
+- "Click the Settings button and wait for the panel"
+- `/cradle-plugin-browser-use`
+
+## Workflow pattern
+
+1. Open or navigate to a URL
+2. Wait for a key selector if the page is slow
+3. Read structure (`browser_dom_snapshot` / `browser_get_text`)
+4. Interact (click, type, scroll, keyboard)
+5. Verify with screenshot or text extraction

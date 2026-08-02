@@ -1,0 +1,58 @@
+---
+title: GitHub Issues
+description: 双向 GitHub Issues 集成：把 Issues 拉进 Cradle，并把状态更新推回 GitHub。Two-way GitHub Issues integration for Cradle.
+tags:
+  - github
+  - issues
+  - integration
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/wibus-wee/cradle-app"
+featured: true
+draft: false
+createdAt: "2026-07-06T12:00:00Z"
+updatedAt: "2026-07-30T14:00:00Z"
+id: github-issues
+category: integration
+bundled: true
+version: "0.0.1"
+packageName: "@cradle/github-issues"
+permissions:
+  - github.issues.read
+capabilities:
+  - external-issue-source.github-issues
+---
+
+## Overview
+
+**GitHub Issues** 将仓库 Issues 镜像为 Cradle 的 external issue cards，方便在 Chronicle / 工作流里跟踪任务，并在 Cradle 侧发起状态同步。
+
+Pull issues into Cradle as read-oriented issue cards, then push status updates back to GitHub when your workflow requires it.
+
+## Features
+
+- External issue source for GitHub repositories
+- Issue cards suitable for Cradle Chronicle and planning surfaces
+- Scoped `github.issues.read` permission
+- Bundled first-party integration—no separate package install
+
+## When to use
+
+- Triage or review GitHub Issues alongside agent sessions
+- Keep a Cradle workspace linked to a project's issue tracker
+- Let agents read issue context without leaving Cradle
+
+## Install notes
+
+Bundled with Cradle Desktop.
+
+1. Enable **GitHub Issues** in Plugin Marketplace
+2. Grant `github.issues.read` (and any write scopes your Cradle version prompts for status updates)
+3. Connect a GitHub account / token in Cradle credentials if prompted
+4. Add repositories you want mirrored, then refresh the issue source
+
+## Notes
+
+- Start with read access; confirm write scopes before enabling status push
+- Large repositories may need filters (label, assignee, state) for usable snapshots

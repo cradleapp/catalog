@@ -1,0 +1,39 @@
+---
+title: Issue to Spec
+description: Turn a raw GitHub issue into an acceptance-ready spec, then hand off to Shipping Engineer.
+tags:
+  - workflow
+  - issues
+  - spec
+  - planning
+triggers:
+  - "issues.labeled:ready-for-spec"
+  - "manual:/spec"
+stepsSummary:
+  - Read issue body and linked discussions
+  - Clarify goals, non-goals, and acceptance tests
+  - Write a short spec comment or doc artifact
+  - Label for implementation handoff
+requiresPlugins:
+  - github-mcp
+featured: true
+draft: false
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+createdAt: "2026-07-19"
+updatedAt: "2026-08-01"
+id: issue-to-spec
+---
+
+Bridge product intent and implementation without a long meeting.
+
+## Spec checklist
+
+- User-visible outcome
+- Out of scope
+- Edge cases / error states
+- Test plan (manual or automated)
+- Dependencies (plugins, APIs, flags)
+
+Hand off to [Shipping Engineer](/market/profiles/shipping-engineer) once acceptance criteria are unambiguous.

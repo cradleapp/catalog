@@ -1,0 +1,50 @@
+---
+title: Agent Design
+description: 设计与评审 LLM agent 系统、tool 接口与 skill 边界。Design and review agent systems, tool interfaces, and skill boundaries.
+tags:
+  - agents
+  - tools
+  - skills
+  - architecture
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/wibus-wee/cradle-app"
+featured: true
+draft: false
+createdAt: "2026-07-08T09:00:00Z"
+updatedAt: "2026-07-28T12:00:00Z"
+id: agent-design
+triggers:
+  - design an agent
+  - tool or skill
+  - multi-agent
+  - orchestration
+  - review this agent design
+  - permission boundaries
+  - evaluation plan
+relatedPlugins: []
+skillPath: .agents/skills/agent-design/SKILL.md
+runtime: any
+---
+
+## Overview
+
+Helps you decide whether a task should be a prompt, workflow, skill, tool, single-agent loop, or multi-agent system—and how to shape tool schemas, instructions, guardrails, and evals without over-orchestration.
+
+Core axioms: tools are primitive boundaries, skills are usage knowledge, and the context window is real state.
+
+## When to use
+
+- Choosing Tool vs Skill vs Workflow vs Agent
+- Defining tool schemas, ACI, or permission boundaries
+- Critiquing over-orchestration, weak context handling, or missing verification
+- Planning evals before shipping an agent feature
+
+## Example triggers
+
+- "Should this be a skill or a tool?"
+- "Design a multi-agent review loop for PRs"
+- "Critique this agent for orchestration gravity"
+- "Write an evaluation plan for tool-calling reliability"
+- "Where should permissions live for filesystem writes?"

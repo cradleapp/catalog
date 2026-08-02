@@ -1,0 +1,45 @@
+---
+title: Changelog
+description: 收集自上次发布以来的变更并撰写 changelog 条目。Collect changes since last release and write a changelog entry.
+tags:
+  - release
+  - changelog
+  - writing
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/wibus-wee/cradle-app"
+featured: false
+draft: false
+createdAt: "2026-07-10T10:00:00Z"
+updatedAt: "2026-07-26T08:00:00Z"
+id: changelog
+triggers:
+  - write changelog
+  - /changelog
+  - what's new since last release
+  - prepare release notes
+  - changelog for version
+relatedPlugins: []
+skillPath: .agents/skills/changelog/SKILL.md
+runtime: any
+---
+
+## Overview
+
+Collect user-facing changes from the Cradle repo since the last release tag, then write bilingual changelog entries (Chinese primary + English) for the upcoming version.
+
+Focus on user-visible New / Improvements / Fixes. Skip internal refactors, CI-only tweaks, and trivial churn.
+
+## When to use
+
+- Preparing a desktop or landing "What's New" entry
+- After merging a milestone and before `/release`
+- When asked for release notes in zh + en
+
+## Example triggers
+
+- `/changelog`
+- `/changelog dev-20260728.1`
+- "Write the changelog for the next daily build"
+- "Summarize user-facing changes since the last tag"

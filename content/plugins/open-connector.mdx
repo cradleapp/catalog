@@ -1,0 +1,79 @@
+---
+title: OpenConnector
+description: 通过 MCP 将 Cradle agents 连接到自托管 OpenConnector runtime。Official OpenConnector MCP adapter for Cradle.
+tags:
+  - mcp
+  - openconnector
+  - integration
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/cradleapp/plugins"
+featured: false
+draft: false
+createdAt: "2026-07-22T10:00:00Z"
+updatedAt: "2026-07-31T15:00:00Z"
+id: open-connector
+category: integration
+bundled: false
+source:
+  kind: git
+  location: cradleapp/plugins
+  ref: main
+  subPath: plugins/open-connector
+version: "0.0.1"
+packageName: "@cradleapp/open-connector"
+permissions:
+  - openconnector.network
+capabilities:
+  - route.status
+  - route.config
+  - panel.config
+  - mcp.open-connector
+---
+
+## Overview
+
+**OpenConnector** 是面向自托管 [OpenConnector](https://github.com/oomol-lab/open-connector) runtime 的官方 Cradle 适配器。它把 OpenConnector `/mcp` 注册为 Cradle 的 `streamable-http` MCP server，并提供配置面板与健康检查路由。
+
+Provider credentials stay inside OpenConnector. This plugin only stores the runtime URL and runtime token (`oct_...`).
+
+## Features
+
+- Registers OpenConnector MCP tools (e.g. `list_apps`, `execute_action`)
+- Status / config server routes
+- Web settings panel for base URL, runtime token, enable flag
+- Thin adapter—no credential duplication into Cradle providers
+
+## When to use
+
+- You run OpenConnector locally or on a private host
+- Agents need OpenConnector apps/actions via MCP
+- You want Cradle-native config UI for the connection
+
+## Install notes
+
+Not bundled—install from git:
+
+```
+source:
+  kind: git
+  location: cradleapp/plugins
+  ref: main
+  subPath: plugins/open-connector
+```
+
+1. Start OpenConnector (`docker compose up --build` or your deploy)
+2. Create a runtime token in the OpenConnector console
+3. Install `@cradleapp/open-connector` from `cradleapp/plugins`
+4. Grant trust + `openconnector.network`
+5. Set `baseUrl` (default `http://127.0.0.1:3000`) and `runtimeToken`
+6. Confirm MCP tools appear in the agent runtime
+
+## Configuration
+
+| Field | Default | Description |
+| --- | --- | --- |
+| `baseUrl` | `http://127.0.0.1:3000` | OpenConnector console/runtime base URL |
+| `runtimeToken` | — | Bearer token for MCP access |
+| `enabled` | `true` | Whether MCP registration is active |

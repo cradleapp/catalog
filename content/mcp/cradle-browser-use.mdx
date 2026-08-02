@@ -1,0 +1,39 @@
+---
+title: Cradle Browser Use
+description: Browser automation MCP for Cradle—navigate pages, capture snapshots, and drive UI flows for QA and research agents.
+tags:
+  - mcp
+  - browser
+  - automation
+  - cradle
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+featured: false
+draft: false
+createdAt: "2026-07-20"
+updatedAt: "2026-08-02"
+id: cradle-browser-use
+transport: stdio
+packageOrCommand: cradle-browser-use
+toolsPreview:
+  - navigate
+  - snapshot
+  - click
+  - type_text
+  - screenshot
+---
+
+A browser-oriented MCP entry in the Cradle style: let agents *see* and *act* on real pages instead of guessing from HTML alone.
+
+## Typical flows
+
+- Smoke-test a marketing page after deploy
+- Collect structured notes from docs sites ([Research Analyst](/market/profiles/research-analyst))
+- Reproduce a UI bug with step screenshots
+
+## Notes
+
+- Prefer headed mode only when debugging; headless for CI
+- Isolate cookies / storage per session
+- Combine with filesystem MCP to persist reports under `./artifacts`

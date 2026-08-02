@@ -1,0 +1,42 @@
+---
+title: GitHub MCP
+description: Talk to GitHub Issues, PRs, and repo metadata from Cradle agents over stdio or remote HTTP.
+tags:
+  - mcp
+  - github
+  - pull-requests
+  - issues
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+homepage: "https://github.com/github/github-mcp-server"
+featured: true
+draft: false
+createdAt: "2026-07-16"
+updatedAt: "2026-08-01"
+id: github-mcp
+transport: stdio
+packageOrCommand: "@modelcontextprotocol/server-github"
+toolsPreview:
+  - create_issue
+  - list_pull_requests
+  - get_file_contents
+  - create_pull_request_review
+---
+
+Connect Agents to GitHub so they can triage issues, inspect diffs, and leave reviews without leaving Cradle.
+
+## Setup
+
+```bash
+export GITHUB_PERSONAL_ACCESS_TOKEN=ghp_xxx
+npx -y @modelcontextprotocol/server-github
+```
+
+Scope the token to the minimum set of repos (`contents:read`, `pull_requests:write` as needed).
+
+## Fits well with
+
+- [PR Review Loop](/market/workflows/pr-review-loop)
+- [Issue to Spec](/market/workflows/issue-to-spec)
+- [Shipping Engineer](/market/profiles/shipping-engineer) profile

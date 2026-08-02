@@ -1,0 +1,48 @@
+---
+title: Cradle 入门
+description: 用 10 分钟跑通 Cradle Desktop + Catalog：浏览市场、安装插件、触发第一个 Skill。
+icon: Rocket
+tags:
+  - getting-started
+  - cradle
+  - desktop
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+featured: true
+draft: false
+createdAt: "2026-07-12"
+updatedAt: "2026-08-01"
+id: getting-started
+level: beginner
+duration: 10m
+series: Cradle Essentials
+seriesPart: 1
+audience: 第一次使用 Cradle 的开发者
+---
+
+本教程带你完成 Cradle 的最小闭环：**打开 Catalog → 安装插件 → 运行 Skill**。
+
+## 前置条件
+
+- 已安装 Cradle Desktop（或兼容的 Agent runtime）
+- 能访问本 Catalog 站点或本地开发实例
+
+## 三步上手
+
+### 1. 浏览市场
+
+打开 Catalog 首页或 `/market/plugins`。关注带「精选」标记的条目——它们通常是开箱即可用的推荐路径。
+
+### 2. 安装一个插件
+
+在插件详情页复制安装命令或使用 Deep Link。Cradle 会拉取 `source`（git / npm）并写入本地 marketplace 索引。
+
+### 3. 触发 Skill
+
+安装完成后，在对话里用 Skill 的 trigger 短语（或显式 `@skill`）试一次。若插件声明了 MCP / tools，确认 Agent 侧已出现对应能力。
+
+## 下一步
+
+- 继续阅读 [安装与信任插件](/tutorials/install-plugin)
+- 想写自己的能力？看 [编写 Skill](/tutorials/write-skill)

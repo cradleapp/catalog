@@ -1,0 +1,10 @@
+{
+  "title": "Tutorials",
+  "pages": [
+    "index",
+    "getting-started",
+    "install-plugin",
+    "write-skill",
+    "marketplace-api"
+  ]
+}

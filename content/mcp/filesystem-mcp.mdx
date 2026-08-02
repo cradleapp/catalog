@@ -1,0 +1,44 @@
+---
+title: Filesystem MCP
+description: stdio MCP server for controlled read/write access to workspace paths—ideal for agent file edits and local refactoring.
+tags:
+  - mcp
+  - filesystem
+  - stdio
+  - local
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+featured: true
+draft: false
+createdAt: "2026-07-15"
+updatedAt: "2026-08-01"
+id: filesystem-mcp
+transport: stdio
+packageOrCommand: "@modelcontextprotocol/server-filesystem"
+toolsPreview:
+  - read_file
+  - write_file
+  - list_directory
+  - search_files
+---
+
+Expose a sandboxed filesystem to your Agent via MCP stdio.
+
+## When to use
+
+- Local code edits, scaffolding, and batch renames
+- Reading project configs without opening every file in chat
+
+## Quick start
+
+```bash
+npx -y @modelcontextprotocol/server-filesystem /path/to/workspace
+```
+
+Point Cradle MCP config at the command above and restrict roots to the repo (or a subfolder). Prefer read-only roots in review-only profiles.
+
+## Tips
+
+- Pair with [Careful Reviewer](/market/profiles/careful-reviewer) for PR-only write policies
+- Never mount home directory or secrets paths as writable roots

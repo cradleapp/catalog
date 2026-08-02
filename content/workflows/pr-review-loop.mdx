@@ -1,0 +1,42 @@
+---
+title: PR Review Loop
+description: "Triggered review workflow: fetch PR diff, run Careful Reviewer profile, post structured GitHub comments."
+tags:
+  - workflow
+  - pr
+  - review
+  - github
+triggers:
+  - pull_request.opened
+  - pull_request.synchronize
+  - "manual:/review"
+stepsSummary:
+  - Load PR metadata and changed files via GitHub MCP
+  - Run Careful Reviewer profile against the diff
+  - Post summary + inline comments; escalate blockers
+requiresPlugins:
+  - github-mcp
+  - filesystem-mcp
+featured: true
+draft: false
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+createdAt: "2026-07-18"
+updatedAt: "2026-08-01"
+id: pr-review-loop
+---
+
+A repeatable loop for human-in-the-loop PR quality.
+
+## Flow
+
+1. **Ingest** — PR title, description, base/head SHAs
+2. **Analyze** — Careful Reviewer profile + optional lint/test signals
+3. **Respond** — leave a checklist comment; request changes only on blockers
+4. **Iterate** — on `synchronize`, re-review only touched hunks when possible
+
+## Requirements
+
+- [GitHub MCP](/market/mcp/github-mcp)
+- [Careful Reviewer](/market/profiles/careful-reviewer)

@@ -1,0 +1,33 @@
+---
+title: Nightly Changelog × Research Notes
+description: Community maintainers combined Nightly Changelog with Browser Use MCP to draft release notes and competitor watch digests overnight.
+tags:
+  - showcase
+  - changelog
+  - research
+  - browser
+  - community
+outcome: Maintainers wake up to a draft CHANGELOG plus a short competitive digest; release prep dropped from ~2 hours to a 20-minute edit pass.
+relatedKinds:
+  - workflows
+  - mcp
+  - profiles
+featured: false
+draft: false
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+createdAt: "2026-07-30"
+updatedAt: "2026-08-02"
+id: nightly-notes-community
+---
+
+开源维护者 @cradle-friends 把 [Nightly Changelog](/market/workflows/nightly-changelog) 接到 CI cron，同时用 [Cradle Browser Use](/market/mcp/cradle-browser-use) + [Research Analyst](/market/profiles/research-analyst) 抓取竞品 changelog。
+
+## Pipeline
+
+1. 02:00 — aggregate merged PRs → `artifacts/changelog-*.md`
+2. 02:20 — browser pass over a allowlisted URL set
+3. Morning — human edits tone, then ships release notes
+
+中英输出都保留 citations，方便核对。The interesting part: both jobs reuse Catalog entries—no custom “secret sauce” service beyond scheduling.

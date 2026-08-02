@@ -1,0 +1,42 @@
+---
+title: Agent Workspace Template
+description: Multi-agent workspace template with profiles, MCP stubs, and workflow folders for Cradle teams.
+tags:
+  - template
+  - workspace
+  - multi-agent
+  - monorepo
+stack:
+  - typescript
+  - cradle
+  - mcp
+  - pnpm
+repo: "https://github.com/wibus-wee/cradle-agent-workspace"
+difficulty: intermediate
+featured: false
+draft: false
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+createdAt: "2026-07-21"
+updatedAt: "2026-08-02"
+id: agent-workspace-template
+---
+
+A ready-made repo shape for teams running several Cradle agents side by side.
+
+## What's inside
+
+- `profiles/` — starter persona configs (reviewer, shipper, researcher)
+- `mcp/` — sample stdio server commands
+- `workflows/` — checklist docs that map to Catalog workflows
+- `.cradle/` — local overrides for marketplace URL and tool policy
+
+## Bootstrap
+
+```bash
+pnpm dlx degit wibus-wee/cradle-agent-workspace my-agents
+cd my-agents && pnpm install
+```
+
+Point `CRADLE_PLUGIN_MARKETPLACE_URL` at your Catalog instance and swap in real MCP packages.

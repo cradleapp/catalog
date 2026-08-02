@@ -1,0 +1,38 @@
+---
+title: Nightly Changelog
+description: Scheduled workflow that aggregates merged PRs since yesterday and drafts a changelog section.
+tags:
+  - workflow
+  - changelog
+  - schedule
+  - release
+triggers:
+  - "schedule:cron(0 2 * * *)"
+  - "manual:/changelog"
+stepsSummary:
+  - Query merged PRs in the last 24h
+  - Group by type (feat / fix / docs / chore)
+  - Draft CHANGELOG snippet under artifacts/
+  - Open draft PR or post to release channel
+requiresPlugins:
+  - github-mcp
+  - filesystem-mcp
+featured: false
+draft: false
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+createdAt: "2026-07-25"
+updatedAt: "2026-08-02"
+id: nightly-changelog
+---
+
+Keep release notes warm without manual archaeology.
+
+## Tips
+
+- Map PR labels → Keep a Changelog sections
+- Skip dependabot noise unless security-related
+- Store drafts in `artifacts/changelog-YYYY-MM-DD.md` for human edit
+
+Pairs with [GitHub MCP](/market/mcp/github-mcp) and optionally [Shipping Engineer](/market/profiles/shipping-engineer) for release PRs.

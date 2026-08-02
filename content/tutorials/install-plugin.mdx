@@ -1,0 +1,55 @@
+---
+title: 安装与信任插件
+description: 学会从 Catalog 安装插件，理解 source、权限与信任边界，避免误装不可信包。
+icon: Shield
+tags:
+  - plugins
+  - install
+  - security
+  - trust
+author:
+  name: Cradle
+  url: "https://github.com/wibus-wee"
+featured: false
+draft: false
+createdAt: "2026-07-14"
+updatedAt: "2026-08-01"
+id: install-plugin
+level: intermediate
+duration: 15m
+series: Cradle Essentials
+seriesPart: 2
+audience: 需要安全管理插件来源的团队
+---
+
+插件是 Cradle 扩展能力的主要方式。安装前请先确认 **来源、权限与版本**。
+
+## 安装方式
+
+### Catalog / Deep Link
+
+在插件页使用安装 Deep Link 或复制 Cradle 识别的安装指令。Desktop 会根据条目的 `source.kind`（`git` | `npm`）拉取内容。
+
+### 自定义 Marketplace URL
+
+可通过环境变量指向自建目录：
+
+```bash
+export CRADLE_PLUGIN_MARKETPLACE_URL=https://your-catalog.example/api/catalog/plugins
+```
+
+详见 [Marketplace API](/tutorials/marketplace-api)。
+
+## 信任检查清单
+
+1. **作者与主页** — 核对 `author` / `homepage` 是否为预期仓库
+2. **source** — `location`、`ref`、`subPath` 是否指向正确 commit / tag
+3. **permissions / capabilities** — 是否需要文件系统、网络、浏览器等敏感权限
+4. **bundled vs 第三方** — 内置插件仍建议看一眼版本与变更说明
+
+## 常见问题
+
+- **安装后看不到工具**：重启 Agent session，或检查 MCP transport 是否已注册
+- **版本漂移**：固定 `source.ref`（tag / commit），避免始终跟随默认分支
+
+装好后，可以进入 [编写 Skill](/tutorials/write-skill) 把插件能力封装成可复用流程。

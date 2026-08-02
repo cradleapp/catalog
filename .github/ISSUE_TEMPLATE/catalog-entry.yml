@@ -1,0 +1,77 @@
+name: 提交 Catalog 条目
+description: 提议新增或更新插件 / Skill / 教程等市场条目（最终以 PR + MDX 合入）
+title: "[catalog] "
+labels: ["catalog"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 品类
+      description: 要提交的市场类型
+      options:
+        - plugins
+        - skills
+        - tutorials
+        - mcp
+        - templates
+        - profiles
+        - workflows
+        - showcase
+    validations:
+      required: true
+  - type: input
+    id: entry_id
+    attributes:
+      label: 稳定 ID
+      description: 同品类内唯一的 slug（例如 aghub、agent-design）
+      placeholder: my-awesome-plugin
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 标题
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 简介
+      description: 一两句话说明用途；可中英混排
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage / 仓库
+      placeholder: https://github.com/org/repo
+  - type: textarea
+    id: source
+    attributes:
+      label: 安装来源（插件必填）
+      description: |
+        若为可安装插件，请提供 git/npm 来源，例如：
+        kind: git
+        location: owner/repo
+        ref: main
+        subPath: plugins/foo
+  - type: textarea
+    id: tags
+    attributes:
+      label: 标签
+      description: 逗号分隔
+      placeholder: browser, mcp, automation
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明
+      description: 权限、截图、与现有条目的关系等
+  - type: checkboxes
+    id: commit
+    attributes:
+      label: 确认
+      options:
+        - label: 我愿意后续补一个 PR，在 content/<kind>/ 下添加 MDX（Issue 仅作提案）
+          required: true
+        - label: 不含密钥 / 私有 token
+          required: true

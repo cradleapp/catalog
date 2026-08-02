@@ -1,7 +1,12 @@
+import Link from 'next/link';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
+import { Children, isValidElement } from 'react';
 
+import { CatalogCard } from '@/components/market/catalog-card';
 import { CopyButton } from '@/components/ui/copy-button';
+import { isCatalogKind } from '@/lib/catalog/kinds';
+import { getCatalogItem } from '@/lib/catalog/load';
 
 function InstallSnippet({
   command,
@@ -46,11 +51,64 @@ function Callout({
   );
 }
 
+function Steps({ children }: { children: React.ReactNode }) {
+  const items = Children.toArray(children).filter(isValidElement);
+  return (
+    <ol className="not-prose my-4 space-y-3">
+      {items.map((child, index) => (
+        <li
+          key={index}
+          className="flex gap-3 rounded-xl border border-fd-border/60 bg-fd-card/40 p-3"
+        >
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-fd-primary text-[11px] font-semibold text-fd-primary-foreground">
+            {index + 1}
+          </span>
+          <div className="min-w-0 text-[13px] text-fd-foreground/90">{child}</div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function CatalogEmbed({
+  kind,
+  id,
+}: {
+  kind: string;
+  id: string;
+}) {
+  if (!isCatalogKind(kind)) {
+    return (
+      <p className="not-prose text-xs text-amber-200">
+        Unknown catalog kind: {kind}
+      </p>
+    );
+  }
+  const item = getCatalogItem(kind, id);
+  if (!item) {
+    return (
+      <p className="not-prose text-xs text-amber-200">
+        Catalog entry not found: {kind}/{id}.{' '}
+        <Link href={`/market/${kind}`} className="underline">
+          Browse market
+        </Link>
+      </p>
+    );
+  }
+  return (
+    <div className="not-prose my-4 max-w-md">
+      <CatalogCard item={item} />
+    </div>
+  );
+}
+
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     InstallSnippet,
     Callout,
+    Steps,
+    CatalogEmbed,
     ...components,
   } satisfies MDXComponents;
 }

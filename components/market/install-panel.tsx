@@ -1,4 +1,5 @@
 import { CopyButton } from '@/components/ui/copy-button';
+import { DeepLinkButton } from '@/components/ui/deep-link-button';
 import type { CatalogItem } from '@/lib/catalog/types';
 
 function asStringArray(value: unknown): string[] {
@@ -48,12 +49,10 @@ export function InstallPanel({ item }: { item: CatalogItem }) {
       {deepLink ? (
         <div className="space-y-1.5">
           <p className="text-[11px] font-medium text-fd-muted-foreground">Deep Link</p>
-          <div className="flex items-center gap-2">
-            <code className="min-w-0 flex-1 truncate rounded-md bg-fd-secondary/50 px-2 py-1.5 text-[11px]">
-              {deepLink}
-            </code>
-            <CopyButton value={deepLink} label="复制链接" />
-          </div>
+          <code className="mb-2 block truncate rounded-md bg-fd-secondary/50 px-2 py-1.5 text-[11px]">
+            {deepLink}
+          </code>
+          <DeepLinkButton href={deepLink} />
         </div>
       ) : null}
 

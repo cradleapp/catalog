@@ -32,8 +32,10 @@
     "eslint-config-next": "16.2.12",
     "postcss": "^8.5.24",
     "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.2",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "yaml": "^2.9.0"
   },
   "description": "Cradle ecosystem catalog — plugins, skills, tutorials, and more"
 }

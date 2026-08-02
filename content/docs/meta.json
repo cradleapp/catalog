@@ -1,0 +1,9 @@
+{
+  "title": "Docs",
+  "pages": [
+    "index",
+    "contributing",
+    "marketplace-api",
+    "schemas"
+  ]
+}

@@ -1,0 +1,65 @@
+---
+title: Marketplace API
+description: Cradle 兼容的机器可读目录接口
+---
+## Plugins（Cradle drop-in）
+
+```
+GET /api/catalog/plugins
+```
+
+响应示例：
+
+```json
+{
+  "version": 1,
+  "updatedAt": "2026-08-02T12:00:00.000Z",
+  "plugins": [
+    {
+      "id": "browser-use",
+      "displayName": "Browser Use",
+      "description": "...",
+      "icon": null,
+      "category": "automation",
+      "tags": ["browser", "mcp"],
+      "author": { "name": "Cradle", "url": "https://github.com/wibus-wee" },
+      "homepage": "https://github.com/wibus-wee/cradle-app",
+      "bundled": true,
+      "source": null,
+      "featured": true,
+      "version": "0.1.0"
+    }
+  ]
+}
+```
+
+在 Cradle Desktop / Server 中设置：
+
+```bash
+CRADLE_PLUGIN_MARKETPLACE_URL=https://<host>/api/catalog/plugins
+```
+
+然后调用现有 `POST /plugins/marketplace/refresh`（或等待 TTL 刷新）。
+
+## 其它品类
+
+```
+GET /api/catalog/:kind
+```
+
+`kind` ∈ `plugins | skills | tutorials | mcp | templates | profiles | workflows | showcase`
+
+非 plugins 返回：
+
+```json
+{
+  "version": 1,
+  "kind": "skills",
+  "updatedAt": "...",
+  "items": []
+}
+```
+
+## 静态镜像（可选）
+
+部署后可将同一 payload 同步到 `public/marketplace.json`，以便兼容 “raw JSON URL” 习惯。构建脚本可扩展；当前以 API 路由为准。

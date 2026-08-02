@@ -1,45 +1,50 @@
-# cradle-catalog-scaffold
+# Cradle Catalog
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
+Cradle 生态聚合市场：插件、Skill、教程、MCP、模板、Agent Profiles、工作流与 Showcase。
 
-Run development server:
+Built with **Next.js + Fumadocs**.
+
+## Features
+
+- Multi-kind market UI with shared catalog components
+- Tutorial docs powered by Fumadocs
+- Cradle-compatible plugin feed: `GET /api/catalog/plugins`
+- PR-curated MDX content as the source of truth
+
+## Develop
 
 ```bash
-npm run dev
-# or
+pnpm install
 pnpm dev
-# or
-yarn dev
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+```bash
+pnpm test
+pnpm build
+```
 
-## Explore
+## Desktop integration
 
-In the project, you can see:
+Point Cradle at this catalog:
 
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `lib/layout.shared.tsx`: Shared options for layouts, optional but preferred to keep.
+```bash
+CRADLE_PLUGIN_MARKETPLACE_URL=https://<host>/api/catalog/plugins
+```
 
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
+## Content layout
 
-### Fumadocs MDX
+| Path | Kind |
+|------|------|
+| `content/plugins` | Plugin market |
+| `content/skills` | Skill market |
+| `content/tutorials` | Tutorials |
+| `content/mcp` | MCP servers |
+| `content/templates` | Templates |
+| `content/profiles` | Agent profiles |
+| `content/workflows` | Workflows |
+| `content/showcase` | Showcase |
+| `content/docs` | Project docs |
 
-Collections are defined with the [Macro API](https://fumadocs.dev/docs/mdx/macro) in `lib/source.ts`.
+## License
 
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
-
-## Learn More
-
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.dev) - learn about Fumadocs
+See repository license / Cradle project terms.

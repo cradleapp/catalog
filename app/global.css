@@ -2,11 +2,26 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
+:root {
+  color-scheme: dark;
+}
+
 html {
   scrollbar-gutter: stable;
+  background: #08080a;
 }
 
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+body {
+  background: #08080a;
+  min-height: 100vh;
+}
+
+/* Soften market surfaces against Cradle's near-black marketing aesthetic */
+.bg-fd-card {
+  background-color: color-mix(in oklab, var(--color-fd-card) 92%, #08080a);
 }

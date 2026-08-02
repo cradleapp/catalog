@@ -1,13 +1,30 @@
 ---
-title: Hello World
-description: Your first document
+title: Cradle Catalog
+description: Cradle 生态聚合市场 — 插件、Skill、教程与机器可读索引
 ---
+欢迎来到 **Cradle Catalog**。这里是 Cradle 生态的公共聚合层：
 
-Welcome to the docs! You can start writing documents in `/content/docs`.
+- 给人浏览的 Market UI（插件 / Skills / 教程 / MCP / 模板 / Profiles / 工作流 / Showcase）
+- 给 Cradle Desktop 消费的 JSON 索引（兼容 `marketplace.json`）
+- 给贡献者的文档与提交流程
 
-## What is Next?
+## 快速入口
 
 <Cards>
-  <Card title="Learn more about Next.js" href="https://nextjs.org/docs" />
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card title="插件市场" href="/market/plugins" />
+  <Card title="Skill 市场" href="/market/skills" />
+  <Card title="教程" href="/tutorials" />
+  <Card title="贡献条目" href="/docs/contributing" />
 </Cards>
+
+## Desktop 对接
+
+Cradle Desktop 可通过环境变量覆盖市场源：
+
+```bash
+CRADLE_PLUGIN_MARKETPLACE_URL=https://<your-catalog-host>/api/catalog/plugins
+```
+
+响应形状与 `cradle-app` 根目录 `marketplace.json` 对齐（`version` / `updatedAt` / `plugins[]`）。
+
+详见 [Marketplace API](/docs/marketplace-api)。

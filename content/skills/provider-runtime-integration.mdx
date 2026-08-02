@@ -1,0 +1,51 @@
+---
+title: Provider Runtime Integration
+description: 实现、升级或审计 Cradle Chat Runtime 的原生 provider 适配。Implement or audit a native Cradle Chat Runtime provider.
+tags:
+  - runtime
+  - providers
+  - chat-runtime
+  - integration
+author:
+  name: Cradle
+  url: https://github.com/wibus-wee
+homepage: https://github.com/wibus-wee/cradle-app
+featured: true
+draft: false
+createdAt: "2026-07-14T13:00:00Z"
+updatedAt: "2026-08-01T11:00:00Z"
+id: provider-runtime-integration
+triggers:
+  - add a runtime provider
+  - Chat Runtime
+  - provider adapter
+  - host lifecycle
+  - tool mapping
+  - streaming recovery
+  - Codex runtime
+  - Claude Agent runtime
+relatedPlugins: []
+skillPath: .agents/skills/provider-runtime-integration/SKILL.md
+runtime: any
+---
+
+## Overview
+
+Build a provider as a Cradle-owned projection of a native runtime. Preserve native facts at the transport edge, translate once into the Chat Runtime contract, and do not advertise a native feature until the matching Cradle contract, lifecycle owner, UI state, and verification path exist.
+
+Covers generated protocol bindings, target-scoped process lifecycle, canonical tool mapping, runtime UI slots, interaction bridges, and smoke verification.
+
+## When to use
+
+- Adding runtimes like Kimi, Codex, Claude Agent, OpenCode, or similar
+- Upgrading an existing provider's protocol snapshot or host manager
+- Auditing tool identity mapping, reconnect behavior, or capability gaps
+- Writing `GAP.md` for native features that cannot be projected yet
+
+## Example triggers
+
+- "Integrate a new local agent runtime into Chat Runtime"
+- "Map native tools to CradleToolKind"
+- "Fix host reuse after crash for this provider target"
+- "Generate protocol bindings from the live executable"
+- "Document why this native MCP feature is not projected"

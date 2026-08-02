@@ -1,0 +1,49 @@
+---
+title: CLI App Development
+description: 修改 Cradle CLI、OpenAPI→CLI 生成器与命令运行时的指导。Guidance for Cradle packages/cli and the OpenAPI-to-CLI generator.
+tags:
+  - cli
+  - openapi
+  - codegen
+  - cradle
+author:
+  name: Cradle
+  url: https://github.com/wibus-wee
+homepage: https://github.com/wibus-wee/cradle-app
+featured: false
+draft: false
+createdAt: "2026-07-12T11:00:00Z"
+updatedAt: "2026-07-30T09:00:00Z"
+id: cli-app-development
+triggers:
+  - cradle cli
+  - gen:cli
+  - x-cradle-cli
+  - generated commands
+  - CLI output format
+  - packages/cli
+relatedPlugins: []
+skillPath: .agents/skills/cli-app-development/SKILL.md
+runtime: any
+---
+
+## Overview
+
+Use when modifying `packages/cli`, the OpenAPI-to-CLI generator, generated command runtime, output formats, command registration, or validation workflow.
+
+Cradle CLI is generated-first and agent-oriented: default output should be human-readable (gh-style tables), while structured data stays explicit via `--json` and related flags.
+
+## When to use
+
+- Adding or changing CLI commands backed by server OpenAPI
+- Editing `x-cradle-cli` route metadata
+- Fixing generator/runtime behavior (not hand-editing `src/commands/generated`)
+- Adjusting output formatting or ambient workspace/session defaults
+
+## Example triggers
+
+- "Add a CLI command for workspace git status"
+- "Regenerate CLI after OpenAPI changes"
+- "Why is this generated flag optional?"
+- "Make default CLI output table-friendly for agents"
+- `pnpm gen:cli`

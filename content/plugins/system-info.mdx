@@ -1,0 +1,59 @@
+---
+title: System Info
+description: 以只读方式向 agents 暴露主机系统信息（OS、资源、runtime）。Exposes host system information as a read-only capability.
+tags:
+  - system
+  - diagnostics
+  - dev
+author:
+  name: Cradle
+  url: https://github.com/wibus-wee
+homepage: https://github.com/wibus-wee/cradle-app
+featured: false
+draft: false
+createdAt: "2026-07-06T12:00:00Z"
+updatedAt: "2026-07-18T11:00:00Z"
+id: system-info
+category: dev
+bundled: true
+version: "0.0.1"
+packageName: "@cradle/system-info"
+permissions:
+  - system.read
+capabilities:
+  - route.info
+  - panel.system-info
+  - command.show
+---
+
+## Overview
+
+**System Info** 提供只读的主机环境快照（OS、资源与 runtime 相关信息），并带有 Web panel / command，方便调试 Cradle 本身或让 agent 了解运行环境。
+
+Exposes system information via a plugin API route and a small web UI command surface.
+
+## Features
+
+- `GET` info route under the plugin segment
+- Web panel for quick inspection
+- Command palette entry: Show System Info
+- Scoped `system.read` permission
+
+## When to use
+
+- Diagnose "works on my machine" differences
+- Let agents adapt behavior to OS / resource constraints
+- Verify desktop runtime environment during plugin development
+
+## Install notes
+
+Bundled—enable and grant `system.read`.
+
+1. Enable **System Info** in Plugin Marketplace
+2. Open the System Info panel or run the Show System Info command
+3. Agents can call the plugin info route when the capability is active
+
+## Notes
+
+- Read-only: the plugin does not mutate system configuration
+- Output is intentionally coarse for safety; do not treat it as a full inventory API

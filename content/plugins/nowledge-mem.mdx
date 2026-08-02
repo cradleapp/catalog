@@ -1,0 +1,75 @@
+---
+title: Nowledge Mem
+description: Agents 的持久知识记忆：跨会话保存决策、学习与上下文。Persistent knowledge memory via Nowledge Mem.
+icon: https://raw.githubusercontent.com/wibus-wee/cradle-app/main/plugins/nowledge-mem/assets/nowledge-mem-logo.webp
+tags:
+  - memory
+  - knowledge
+  - integration
+author:
+  name: Cradle
+  url: https://github.com/wibus-wee
+homepage: https://github.com/wibus-wee/cradle-app
+featured: true
+draft: false
+createdAt: "2026-07-06T12:00:00Z"
+updatedAt: "2026-08-01T08:00:00Z"
+id: nowledge-mem
+category: integration
+bundled: true
+version: "0.0.1"
+packageName: "@cradle/nowledge-mem"
+permissions:
+  - nowledge.network
+capabilities:
+  - route.status
+  - route.config
+  - panel.config
+  - route.working-memory
+  - route.context-bundle
+  - mcp.nowledge-mem
+  - skill.nowledge-mem
+---
+
+## Overview
+
+**Nowledge Mem** 是 Cradle 官方的 Nowledge Mem 适配器。它把 Working Memory、Context Bundle、durable memories 与 saved threads 接到 Cradle agents，让上下文可以跨会话保留。
+
+Cradle owns and ships this plugin. Prefer the bundled integration over installing a second Nowledge package from community marketplaces.
+
+## Features
+
+- Guided memory / Working Memory / thread operations
+- Optional streamable HTTP MCP registration (`nowledge-mem`)
+- Settings panel for `apiUrl`, `mcpUrl`, Space, and enable flag
+- Bundled skill for agent usage guidance
+- Credentials stay out of public config responses
+
+## When to use
+
+- Agents need long-lived project memory across chats
+- You already run Nowledge Mem locally (default `http://127.0.0.1:14242`)
+- You want Cradle Chronicle / knowledge surfaces backed by Mem
+
+## Install notes
+
+Bundled—enable from marketplace, do **not** double-install a community Nowledge plugin.
+
+1. Start Nowledge Mem (local or remote)
+2. Enable **Nowledge Mem** in Cradle Plugin Marketplace
+3. Open **Nowledge Mem Settings** in the sidebar
+4. Keep the default local endpoint, or set remote `apiUrl` / `mcpUrl`
+5. Optionally set `NMEM_API_KEY` in the environment for authenticated Mem
+
+### Useful env vars
+
+| Variable | Purpose |
+| --- | --- |
+| `NMEM_API_URL` | Mem HTTP API root |
+| `NMEM_MCP_URL` | Streamable HTTP MCP endpoint |
+| `NMEM_API_KEY` | API key (env only; not written to plugin storage) |
+
+## Notes
+
+- A healthy setup can return Working Memory or Context Bundle content
+- If `mcpUrl` is set, Cradle registers the Mem MCP server for runtimes that support it

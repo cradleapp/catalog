@@ -1,4 +1,7 @@
-import { source } from '@/lib/source';
-import { createFromSource } from 'fumadocs-core/search/server';
+import { createSearchAPI } from 'fumadocs-core/search/server';
 
-export const { GET } = createFromSource(source);
+import { buildCatalogSearchIndexes } from '@/lib/catalog/search-indexes';
+
+export const { GET } = createSearchAPI('simple', {
+  indexes: buildCatalogSearchIndexes(),
+});

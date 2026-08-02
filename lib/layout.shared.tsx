@@ -37,6 +37,11 @@ export function baseOptions(): BaseLayoutProps {
         active: 'nested-url',
       },
       {
+        text: '搜索',
+        url: '/search',
+        active: 'url',
+      },
+      {
         text: '文档',
         url: '/docs',
         active: 'nested-url',
